@@ -30,7 +30,7 @@ SCALE_NOTES = _build_scale()
 @dataclass
 class MappingConfig:
     sample_rate: float = 50.0
-    smooth_window: int = 1  # 軽い平滑化のみ（因果は保つ）
+    smooth_window: int = 20  # 軽い平滑化のみ（因果は保つ）
 
 
 @dataclass
