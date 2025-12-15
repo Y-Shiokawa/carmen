@@ -36,9 +36,9 @@ def main() -> None:
     ax_pitch.step(time, result.pitch, label="pitch (MIDI)", color="#2ca02c", where="mid")
     ax_pitch.set_ylabel("MIDI note")
 
-    for axis in (ax_inputs, ax_outputs):
-        for release_time in time[result.release_events]:
-            axis.axvline(release_time, linestyle="--", color="gray", alpha=0.2)
+    # for axis in (ax_inputs, ax_outputs):
+    #     for release_time in time[result.release_events]:
+    #         axis.axvline(release_time, linestyle="--", color="gray", alpha=0.2)
 
     lines, labels = ax_outputs.get_legend_handles_labels()
     pitch_lines, pitch_labels = ax_pitch.get_legend_handles_labels()
