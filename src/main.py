@@ -33,11 +33,23 @@ def main() -> None:
 
     try:
         for idx in range(len(result.time)):
+
+            if idx % 25 == 0:  # 0.5秒ごとに表示
+                print(
+                    "idx", idx,
+                    "gain", result.gain[idx],
+                    "pitch", result.pitch[idx],
+                    "cutoff", result.cutoff[idx],
+                )
+
             for address, value in _osc_messages(result, idx):
                 client.send_message(address, value)
+
             time.sleep(interval)
+
     except KeyboardInterrupt:
         print("\nStopped streaming.")
+
 
 
 if __name__ == "__main__":

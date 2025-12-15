@@ -14,12 +14,12 @@ print("### USING ANALYSIS mapping.py ###")
 
 
 def _build_scale() -> np.ndarray:
-    """C pentatonic scale over several octaves."""
-    c_pent = [0, 2, 4, 7, 9]
+    """C major scale over several octaves."""
+    c_major = [0, 2, 4, 5, 7, 9, 11]  # C D E F G A B
     notes = []
-    for octave in range(4, 7):  # C4..C6
+    for octave in range(5, 7):  # C4..C6
         base = 12 * octave
-        for interval in c_pent:
+        for interval in c_major:
             notes.append(base + interval)
     return np.array(notes, dtype=int)
 
@@ -77,7 +77,10 @@ def map_gestures(
 
     pitch = _map_stretch_to_pitch(stretch)
 
-    cutoff = clamp(stretch, 0.0, 1.0)
+    # cutoff = clamp(stretch, 0.0, 1.0)
+    cutoff = clamp(0.3 + 0.3 * stretch, 0.0, 1.0)
+    # cutoff = np.full_like(gain, 0.4)  # 常に一定
+
 
     bend = clamp(np.abs(twist), 0.0, 1.0)
 
